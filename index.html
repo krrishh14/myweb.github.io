@@ -3,133 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Still in Transit — My Immigration Journey</title>
+  <title>Still in Transit</title>
   <meta name="description" content="The journey of a first-generation immigrant, one small milestone at a time." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <nav class="nav">
-    <a href="#top" class="nav-logo">✈ <span id="nav-name"></span></a>
-    <div class="nav-links">
-      <a href="#log">Flight log</a>
-      <a href="#stamps">Stamps</a>
-      <a href="#carry">Carry-on</a>
-      <a href="#boarding">Learning</a>
-      <a href="#next">Next</a>
-      <a href="#postcard">Contact</a>
+
+  <!-- ============ DEPARTURE (hero) ============ -->
+  <header id="dep" class="hero" data-stop="0" data-label="Dep">
+    <div class="hero-left">
+      <h1 class="hero-name" id="hero-name"></h1>
+      <p class="hero-role" id="hero-role"></p>
+      <p class="hero-loc" id="hero-loc"></p>
+      <div class="hero-btns">
+        <a class="btn btn-red" id="resume-btn" target="_blank" rel="noopener">✈ Résumé</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+      <div class="hero-days">
+        <span class="mono label">Days since landing</span>
+        <span class="days" id="days">0</span>
+      </div>
     </div>
-  </nav>
 
-  <!-- HERO: boarding pass -->
-  <header id="top" class="hero">
-    <p class="eyebrow">Now arriving</p>
-    <h1 class="hero-title">Still in <em>transit.</em></h1>
-    <p class="hero-sub" id="tagline"></p>
-
-    <article class="pass reveal">
-      <div class="pass-main">
-        <div class="pass-head">
-          <span>BOARDING PASS</span><span>ONE-WAY</span>
-        </div>
-        <div class="pass-route">
-          <div>
-            <div class="code" id="from-code"></div>
-            <div class="city" id="from-city"></div>
-          </div>
-          <svg class="route-svg" viewBox="0 0 200 60" aria-hidden="true">
-            <path id="arc" d="M10 50 Q100 -10 190 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
-            <text class="arc-plane" font-size="18">✈
-              <animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#arc"/></animateMotion>
-            </text>
-          </svg>
-          <div class="right">
-            <div class="code" id="to-code"></div>
-            <div class="city" id="to-city"></div>
-          </div>
-        </div>
-        <div class="pass-grid">
-          <div><label>Passenger</label><span id="passenger"></span></div>
-          <div><label>Departed</label><span id="departed"></span></div>
-          <div><label>Class</label><span>Economy</span></div>
-          <div><label>Ambition</label><span>First</span></div>
-        </div>
+    <div class="hero-right">
+      <div class="hero-meta mono">
+        <div class="big-num">0</div>
+        <div><span id="route-code"></span> · <span id="route-km"></span> KM</div>
+        <div>⟵ HEADWIND 12 KM/H</div>
       </div>
-      <div class="pass-stub">
-        <label>Days since landing</label>
-        <div class="days" id="days">0</div>
-        <div class="barcode" aria-hidden="true"></div>
+      <svg id="game" class="game" viewBox="0 0 640 440" aria-label="Paper plane game: drag the plane back and let go to fly it to the destination"></svg>
+      <div class="game-foot">
+        <span class="hand" id="game-msg">grab the plane, pull back, let go ✈</span>
+        <span class="mono small" id="game-score"></span>
       </div>
-    </article>
-    <a href="#log" class="scroll-cue">Read the flight log ↓</a>
+    </div>
   </header>
 
-  <!-- FLIGHT LOG -->
-  <section id="log" class="section">
-    <p class="eyebrow">01 · Flight log</p>
-    <h2>Slowly, then steadily.</h2>
-    <p class="lede">No big headlines. Just the milestones that actually happened, in the order they happened.</p>
-    <div class="timeline" id="timeline">
-      <div class="track"><div class="track-fill" id="track-fill"></div><div class="track-plane" id="track-plane">✈</div></div>
-    </div>
-  </section>
+  <main id="stops">
 
-  <!-- STAMPS -->
-  <section id="stamps" class="section paper">
-    <p class="eyebrow">02 · Passport stamps</p>
-    <h2>Small wins, officially stamped.</h2>
-    <p class="lede">Nobody gives you a certificate for these. So I made my own. <span class="hint">Tap a stamp to read the story.</span></p>
-    <div class="stamp-grid" id="stamp-grid"></div>
-  </section>
-
-  <!-- CARRY-ON -->
-  <section id="carry" class="section">
-    <p class="eyebrow">03 · Carry-on</p>
-    <h2>What I brought that customs couldn't see.</h2>
-    <div class="carry-grid" id="carry-grid"></div>
-  </section>
-
-  <!-- LEARNING -->
-  <section id="boarding" class="section dark">
-    <p class="eyebrow">04 · Currently boarding</p>
-    <h2>What I'm learning right now.</h2>
-    <p class="lede">I don't have a portfolio yet. I have progress. Here it is, honestly measured.</p>
-    <div class="board" id="board">
-      <div class="board-row board-head"><span>Skill</span><span>Status</span><span>Progress</span></div>
-    </div>
-  </section>
-
-  <!-- NEXT -->
-  <section id="next" class="section">
-    <p class="eyebrow">05 · Next destinations</p>
-    <h2>Where I'm headed.</h2>
-    <ul class="goals" id="goals"></ul>
-  </section>
-
-  <!-- POSTCARD -->
-  <section id="postcard" class="section paper">
-    <p class="eyebrow">06 · Send a postcard</p>
-    <h2>Say hello.</h2>
-    <div class="postcard reveal">
-      <div class="postcard-left">
-        <p class="handwritten">Whether you're hiring, mentoring, or you just landed yourself — I'd love to hear from you.</p>
-        <p class="sign">— <span id="sign-name"></span></p>
+    <section class="stop" id="about" data-stop="1" data-label="About" data-km="2,140" data-note="who's travelling" data-title="About">
+      <div class="stop-body">
+        <div class="about-text" id="about-text"></div>
+        <div class="two-col">
+          <div>
+            <h3 class="sub">In the suitcase <span class="hand">packed with me</span></h3>
+            <ul class="plain-list" id="suitcase"></ul>
+          </div>
+          <div>
+            <h3 class="sub">Off the clock <span class="hand">when I'm not working</span></h3>
+            <p class="chips" id="interests"></p>
+          </div>
+        </div>
       </div>
-      <div class="postcard-right">
-        <div class="postage">✈<small>POSTAGE</small></div>
-        <a id="c-email" class="addr"></a>
-        <a id="c-linkedin" class="addr" target="_blank" rel="noopener">LinkedIn</a>
-        <a id="c-github" class="addr" target="_blank" rel="noopener">GitHub</a>
+    </section>
+
+    <section class="stop" id="journey" data-stop="2" data-label="Journey" data-km="11,800" data-note="slowly, then steadily" data-title="The Journey">
+      <div class="stop-body">
+        <p class="lede">No big headlines. Just the milestones that actually happened, in order.</p>
+        <div class="legs" id="legs"></div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="stop" id="stamps" data-stop="3" data-label="Stamps" data-km="8" data-note="unofficial, but earned" data-title="Passport Stamps">
+      <div class="stop-body">
+        <p class="lede">Nobody gives you a certificate for these, so I made my own. <span class="hand">tap one ↓</span></p>
+        <div class="stamp-grid" id="stamp-grid"></div>
+      </div>
+    </section>
+
+    <section class="stop" id="learning" data-stop="4" data-label="Learning" data-km="180 HRS/YR" data-note="30 min a night" data-title="Now Boarding">
+      <div class="stop-body">
+        <p class="lede">I don't have a portfolio yet. I have progress. Here it is, honestly measured.</p>
+        <div class="board" id="board">
+          <div class="board-row board-head mono"><span>Skill</span><span>Status</span><span>Progress</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" id="built" data-stop="5" data-label="Built" data-km="3" data-note="small, but real" data-title="Built So Far">
+      <div class="stop-body">
+        <p class="lede">Everything starts somewhere. These are mine, in whatever state they're in.</p>
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <section class="stop" id="letters" data-stop="6" data-label="Letters" data-km="∞" data-note="for anyone who just landed" data-title="Letters Home">
+      <div class="stop-body">
+        <p class="lede">Short notes about work, identity, and starting over. Click one to open it.</p>
+        <div class="letters" id="letter-list"></div>
+      </div>
+    </section>
+
+    <section class="stop" id="next" data-stop="7" data-label="Next" data-km="TBD" data-note="still in transit" data-title="Next Destinations">
+      <div class="stop-body">
+        <ul class="goals" id="goals"></ul>
+      </div>
+    </section>
+
+    <section class="stop" id="contact" data-stop="8" data-label="Contact" data-km="0" data-note="say hello" data-title="Arrivals">
+      <div class="stop-body">
+        <p class="lede">Hiring, mentoring, or you just landed yourself? I'd love to hear from you.</p>
+        <div class="contact-list" id="contact-list"></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>Still in transit. Updated as the journey continues.</p>
-    <p class="small">© <span id="year"></span> <span id="footer-name"></span></p>
+    <span id="footer-name"></span>
+    <span class="hand">still in transit</span>
+    <span id="footer-loc"></span>
   </footer>
+
+  <!-- ============ ITINERARY CARD (sticky, bottom) ============ -->
+  <aside class="itin" id="itin" aria-label="Itinerary">
+    <div class="itin-top">
+      <span class="mono">✈ ITINERARY</span>
+      <button class="itin-toggle mono" id="itin-toggle">Hide card ▾</button>
+    </div>
+    <div class="itin-table" id="itin-table"></div>
+  </aside>
 
   <script src="content.js"></script>
   <script src="script.js"></script>
