@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still in Transit — My Immigration Journey</title>
+  <meta name="description" content="The journey of a first-generation immigrant, one small milestone at a time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="#top" class="nav-logo">✈ <span id="nav-name"></span></a>
+    <div class="nav-links">
+      <a href="#log">Flight log</a>
+      <a href="#stamps">Stamps</a>
+      <a href="#carry">Carry-on</a>
+      <a href="#boarding">Learning</a>
+      <a href="#next">Next</a>
+      <a href="#postcard">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO: boarding pass -->
+  <header id="top" class="hero">
+    <p class="eyebrow">Now arriving</p>
+    <h1 class="hero-title">Still in <em>transit.</em></h1>
+    <p class="hero-sub" id="tagline"></p>
+
+    <article class="pass reveal">
+      <div class="pass-main">
+        <div class="pass-head">
+          <span>BOARDING PASS</span><span>ONE-WAY</span>
+        </div>
+        <div class="pass-route">
+          <div>
+            <div class="code" id="from-code"></div>
+            <div class="city" id="from-city"></div>
+          </div>
+          <svg class="route-svg" viewBox="0 0 200 60" aria-hidden="true">
+            <path id="arc" d="M10 50 Q100 -10 190 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
+            <text class="arc-plane" font-size="18">✈
+              <animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#arc"/></animateMotion>
+            </text>
+          </svg>
+          <div class="right">
+            <div class="code" id="to-code"></div>
+            <div class="city" id="to-city"></div>
+          </div>
+        </div>
+        <div class="pass-grid">
+          <div><label>Passenger</label><span id="passenger"></span></div>
+          <div><label>Departed</label><span id="departed"></span></div>
+          <div><label>Class</label><span>Economy</span></div>
+          <div><label>Ambition</label><span>First</span></div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <label>Days since landing</label>
+        <div class="days" id="days">0</div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </article>
+    <a href="#log" class="scroll-cue">Read the flight log ↓</a>
+  </header>
+
+  <!-- FLIGHT LOG -->
+  <section id="log" class="section">
+    <p class="eyebrow">01 · Flight log</p>
+    <h2>Slowly, then steadily.</h2>
+    <p class="lede">No big headlines. Just the milestones that actually happened, in the order they happened.</p>
+    <div class="timeline" id="timeline">
+      <div class="track"><div class="track-fill" id="track-fill"></div><div class="track-plane" id="track-plane">✈</div></div>
+    </div>
+  </section>
+
+  <!-- STAMPS -->
+  <section id="stamps" class="section paper">
+    <p class="eyebrow">02 · Passport stamps</p>
+    <h2>Small wins, officially stamped.</h2>
+    <p class="lede">Nobody gives you a certificate for these. So I made my own. <span class="hint">Tap a stamp to read the story.</span></p>
+    <div class="stamp-grid" id="stamp-grid"></div>
+  </section>
+
+  <!-- CARRY-ON -->
+  <section id="carry" class="section">
+    <p class="eyebrow">03 · Carry-on</p>
+    <h2>What I brought that customs couldn't see.</h2>
+    <div class="carry-grid" id="carry-grid"></div>
+  </section>
+
+  <!-- LEARNING -->
+  <section id="boarding" class="section dark">
+    <p class="eyebrow">04 · Currently boarding</p>
+    <h2>What I'm learning right now.</h2>
+    <p class="lede">I don't have a portfolio yet. I have progress. Here it is, honestly measured.</p>
+    <div class="board" id="board">
+      <div class="board-row board-head"><span>Skill</span><span>Status</span><span>Progress</span></div>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section id="next" class="section">
+    <p class="eyebrow">05 · Next destinations</p>
+    <h2>Where I'm headed.</h2>
+    <ul class="goals" id="goals"></ul>
+  </section>
+
+  <!-- POSTCARD -->
+  <section id="postcard" class="section paper">
+    <p class="eyebrow">06 · Send a postcard</p>
+    <h2>Say hello.</h2>
+    <div class="postcard reveal">
+      <div class="postcard-left">
+        <p class="handwritten">Whether you're hiring, mentoring, or you just landed yourself — I'd love to hear from you.</p>
+        <p class="sign">— <span id="sign-name"></span></p>
+      </div>
+      <div class="postcard-right">
+        <div class="postage">✈<small>POSTAGE</small></div>
+        <a id="c-email" class="addr"></a>
+        <a id="c-linkedin" class="addr" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="c-github" class="addr" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Still in transit. Updated as the journey continues.</p>
+    <p class="small">© <span id="year"></span> <span id="footer-name"></span></p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
