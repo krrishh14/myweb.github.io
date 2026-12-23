@@ -13,7 +13,7 @@ export const S2: React.FC<{f: number}> = ({f}) => {
   const a = kf(f, [180, 300], [-0.52, 0.2], (x) => x), up = kf(f, [262, 306], [0, 1]);
   const R = kf(f, [180, 230, 262, 306], [2.6, 3.35, 3.35, 3.0]);
   const pos: V3 = [Math.sin(a) * R + 0.2, 1.75 - up * 0.1, Math.cos(a) * R];
-  const look: V3 = [0.32 - up * 0.3, 1.12 + up * 1.35, -0.4 - up * 2];
+  const look: V3 = [0.12 - up * 0.1, 1.12 + up * 1.35, -0.4 - up * 2];
   return (
     <>
       <color attach="background" args={['#5a3b22']} />
