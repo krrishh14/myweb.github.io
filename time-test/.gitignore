@@ -1,0 +1,7 @@
+node_modules
+out
+build
+qa
+build*.log
+nohup.out
+__pycache__
