@@ -23,3 +23,6 @@ Set `CHROME=/path/to/chrome-headless-shell` to use your own browser; `GL=angle` 
 | `audio/build_audio.py` | voice timing marks, synthesized score and effects, ducking, mastering |
 
 Voice: ElevenLabs "Mike - Animation, Explainers & Gaming" (`audio/vo_raw.mp3`). Music and effects are synthesized in code.
+
+## Cover art
+`node thumb.mjs` renders `src/Thumb.tsx` to `out/thumb-tall.png` (1080x1920) and `out/thumb-wide.png` (1280x720).
